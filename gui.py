@@ -1,8 +1,10 @@
 
 import tkinter as tk
 from tkinter import messagebox
-import random
+import secrets
 import string
+
+password_history = []
 
 def generate_password():
     try:
@@ -28,7 +30,7 @@ def generate_password():
             return
 
         password = ''.join(
-            random.choice(characters) for _ in range(length)
+            secrets.choice(characters) for _ in range(length)
         )
 
         password_entry.config(show="")
@@ -37,6 +39,9 @@ def generate_password():
         password_entry.insert(0, password)
 
         check_strength(password)
+
+        password_history.insert(0, password)
+        update_history()
 
     except ValueError:
         messagebox.showerror("Error", "Please enter a valid number!")
@@ -86,9 +91,19 @@ def clear_fields():
     show_var.set(False)
     strength_label.config(text="Strength: Not generated")
 
+def update_history():
+    history_list.delete(0, tk.END)
+
+    for index, password in enumerate(password_history, start=1):
+        history_list.insert(tk.END, f"{index}. {password}")
+
+def clear_history():
+    password_history.clear()
+    update_history()
+
 root = tk.Tk()
 root.title("Random Password Generator")
-root.geometry("450x620")
+root.geometry("500x850")
 root.config(bg="#1e293b")
 root.resizable(False, False)
 
@@ -99,7 +114,7 @@ title = tk.Label(
     bg="#1e293b",
     fg="white"
 )
-title.pack(pady=25)
+title.pack(pady=20)
 
 tk.Label(
     root,
@@ -109,7 +124,9 @@ tk.Label(
     fg="white"
 ).pack()
 
-length_entry = tk.Entry(root, font=("Arial", 14), justify="center")
+length_entry = tk.Entry(
+    root, font=("Arial", 14), justify="center"
+)
 length_entry.pack(pady=10)
 length_entry.insert(0, "12")
 
@@ -121,19 +138,19 @@ tk.Checkbutton(
     root, text="Include Letters", variable=letters_var,
     bg="#1e293b", fg="white", selectcolor="#334155",
     activebackground="#1e293b", activeforeground="white"
-).pack(pady=5)
+).pack(pady=4)
 
 tk.Checkbutton(
     root, text="Include Numbers", variable=numbers_var,
     bg="#1e293b", fg="white", selectcolor="#334155",
     activebackground="#1e293b", activeforeground="white"
-).pack(pady=5)
+).pack(pady=4)
 
 tk.Checkbutton(
     root, text="Include Symbols", variable=symbols_var,
     bg="#1e293b", fg="white", selectcolor="#334155",
     activebackground="#1e293b", activeforeground="white"
-).pack(pady=5)
+).pack(pady=4)
 
 tk.Button(
     root, text="Generate Password",
@@ -141,11 +158,11 @@ tk.Button(
     font=("Arial", 12, "bold"),
     bg="#2563eb", fg="white",
     width=22
-).pack(pady=20)
+).pack(pady=15)
 
 password_entry = tk.Entry(
-    root, font=("Arial", 13), justify="center", width=30,
-    show="*"
+    root, font=("Arial", 13), justify="center",
+    width=30, show="*"
 )
 password_entry.pack(pady=5)
 
@@ -168,7 +185,7 @@ strength_label = tk.Label(
     bg="#1e293b",
     fg="white"
 )
-strength_label.pack(pady=10)
+strength_label.pack(pady=8)
 
 tk.Button(
     root, text="Copy Password",
@@ -176,7 +193,7 @@ tk.Button(
     font=("Arial", 11),
     bg="#16a34a", fg="white",
     width=22
-).pack(pady=10)
+).pack(pady=8)
 
 tk.Button(
     root, text="Clear",
@@ -185,5 +202,31 @@ tk.Button(
     bg="#dc2626", fg="white",
     width=22
 ).pack(pady=5)
+
+tk.Label(
+    root,
+    text="PASSWORD HISTORY",
+    font=("Arial", 15, "bold"),
+    bg="#1e293b",
+    fg="white"
+).pack(pady=12)
+
+history_list = tk.Listbox(
+    root,
+    font=("Arial", 11),
+    width=42,
+    height=7
+)
+history_list.pack(pady=5)
+
+tk.Button(
+    root,
+    text="Clear History",
+    command=clear_history,
+    font=("Arial", 10, "bold"),
+    bg="#f97316",
+    fg="white",
+    width=22
+).pack(pady=10)
 
 root.mainloop()
