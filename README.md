@@ -1,28 +1,81 @@
-# Random Password Generator
 
-## About Project
-Random Password Generator is a Python mini project that generates random passwords.
+# 🔐 Random Password Generator
 
-## Features
-- Generate random passwords.
-- Choose password length.
-- Generate passwords using letters.
-- Generate passwords using numbers.
-- Generate passwords using symbols.
-- Generate multiple passwords.
+A simple and secure Random Password Generator built using Python and Tkinter.
 
-## Technology Used
+This project helps users generate random passwords with different character options through an easy-to-use graphical interface.
+
+## 🚀 Features
+
+- Generate random passwords
+- Choose password length
+- Include letters, numbers, and symbols
+- Show and hide passwords
+- Copy password to clipboard
+- Password strength indicator
+- Password history
+- Clear generated passwords
+- Secure random generation using Python secrets module
+
+## 🛠️ Technologies Used
+
 - Python
+- Tkinter
+- Random
+- String
+- Secrets
 
-## How to Run
-1. Install Python.
-2. Open the project in VS Code.
-3. Open Terminal.
-4. Run this command:
+## 📂 Project Structure
+
+```text
+Random-Password-Generator/
+│
+├── password_generator.py
+├── gui.py
+├── password_history.py
+└── README.md
+```
+
+## ▶️ How to Run
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/kalevaishnavisantosh628-coder/Random-Password-Generator.git
+```
+
+### 2. Open Project Folder
+
+```bash
+cd Random-Password-Generator
+```
+
+### 3. Run GUI Application
+
+```bash
+py gui.py
+```
+
+### 4. Run Terminal Version
 
 ```bash
 py password_generator.py
 ```
 
-## Project Status
-Completed.
+### 5. Run Password History Demo
+
+```bash
+py password_history.py
+```
+
+## 📸 Application Features
+
+The application provides a user-friendly graphical interface to generate and manage random passwords.
+
+## 👩‍💻 Author
+
+**Kalevaishnavi**
+
+## 📌 Project Status
+
+Completed – Features may be improved in future updates.
