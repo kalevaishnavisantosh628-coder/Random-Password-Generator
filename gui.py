@@ -31,11 +31,36 @@ def generate_password():
             random.choice(characters) for _ in range(length)
         )
 
+        password_entry.config(show="")
+        show_var.set(False)
         password_entry.delete(0, tk.END)
         password_entry.insert(0, password)
 
+        check_strength(password)
+
     except ValueError:
         messagebox.showerror("Error", "Please enter a valid number!")
+
+def check_strength(password):
+    score = 0
+
+    if len(password) >= 8:
+        score += 1
+    if any(c.islower() for c in password):
+        score += 1
+    if any(c.isupper() for c in password):
+        score += 1
+    if any(c.isdigit() for c in password):
+        score += 1
+    if any(c in string.punctuation for c in password):
+        score += 1
+
+    if score <= 2:
+        strength_label.config(text="Strength: Weak")
+    elif score <= 4:
+        strength_label.config(text="Strength: Medium")
+    else:
+        strength_label.config(text="Strength: Strong")
 
 def copy_password():
     password = password_entry.get()
@@ -47,9 +72,23 @@ def copy_password():
     else:
         messagebox.showwarning("Warning", "Generate a password first!")
 
+def toggle_password():
+    if show_var.get():
+        password_entry.config(show="")
+    else:
+        password_entry.config(show="*")
+
+def clear_fields():
+    length_entry.delete(0, tk.END)
+    length_entry.insert(0, "12")
+    password_entry.delete(0, tk.END)
+    password_entry.config(show="*")
+    show_var.set(False)
+    strength_label.config(text="Strength: Not generated")
+
 root = tk.Tk()
 root.title("Random Password Generator")
-root.geometry("450x500")
+root.geometry("450x620")
 root.config(bg="#1e293b")
 root.resizable(False, False)
 
@@ -105,9 +144,31 @@ tk.Button(
 ).pack(pady=20)
 
 password_entry = tk.Entry(
-    root, font=("Arial", 13), justify="center", width=30
+    root, font=("Arial", 13), justify="center", width=30,
+    show="*"
 )
 password_entry.pack(pady=5)
+
+show_var = tk.BooleanVar(value=False)
+
+tk.Checkbutton(
+    root, text="Show Password",
+    variable=show_var,
+    command=toggle_password,
+    bg="#1e293b", fg="white",
+    selectcolor="#334155",
+    activebackground="#1e293b",
+    activeforeground="white"
+).pack(pady=5)
+
+strength_label = tk.Label(
+    root,
+    text="Strength: Not generated",
+    font=("Arial", 12, "bold"),
+    bg="#1e293b",
+    fg="white"
+)
+strength_label.pack(pady=10)
 
 tk.Button(
     root, text="Copy Password",
@@ -115,6 +176,14 @@ tk.Button(
     font=("Arial", 11),
     bg="#16a34a", fg="white",
     width=22
-).pack(pady=15)
+).pack(pady=10)
+
+tk.Button(
+    root, text="Clear",
+    command=clear_fields,
+    font=("Arial", 11, "bold"),
+    bg="#dc2626", fg="white",
+    width=22
+).pack(pady=5)
 
 root.mainloop()
