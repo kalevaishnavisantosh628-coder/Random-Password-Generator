@@ -74,7 +74,7 @@ The application provides a user-friendly graphical interface to generate and man
 
 ## 👩‍💻 Author
 
-**Kalevaishnavi**
+**Vaishnavi Kale**
 
 ## 📌 Project Status
 
